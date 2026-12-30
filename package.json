@@ -2,19 +2,12 @@
   "name": "grow-more-frontend",
   "version": "1.0.0",
   "private": true,
-  "description": "Grow More web client (vanilla HTML/CSS/JS). Local: tiny static server. Vercel: static files from public/.",
-  "main": "server.js",
+  "description": "Grow More web client (vanilla HTML/CSS/JS), deployed on Vercel as static files.",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js",
-    "build:icons": "node tools/build-icons.mjs",
-    "build": "node build.js"
+    "build": "node build.js",
+    "build:icons": "node tools/build-icons.mjs"
   },
   "engines": {
     "node": ">=20"
-  },
-  "dependencies": {
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0"
   }
 }

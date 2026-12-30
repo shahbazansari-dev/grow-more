@@ -1,6 +1,6 @@
 /**
  * Vercel build step (Frontend/ is its own Vercel project): copies ONLY the browser files into public/ (so server.js, package files,
- * tools/ and .env never become downloadable) and writes the two files the Express static server used to generate:
+ * tools/ and env files never become downloadable) and writes the two generated files:
  *   config.js              -> API_URL "" = same origin (vercel.json proxies /api/* to the Backend project)
  *   assets/logos/index.json -> list of official logo files you dropped into assets/logos/
  */
@@ -19,7 +19,7 @@ for (const name of COPY) {
   fs.cpSync(from, path.join(OUT, name), { recursive: true });
 }
 
-const apiUrl = (process.env.PUBLIC_API_URL || '').replace(/\/+$/, ''); // leave empty on Vercel (same domain)
+const apiUrl = ''; // same origin: vercel.json forwards /api/* to the backend, so there is no CORS and the cookie stays first-party
 fs.writeFileSync(path.join(OUT, 'config.js'), `window.GROW_MORE_CONFIG=${JSON.stringify({ API_URL: apiUrl })};\n`);
 
 const logoDir = path.join(OUT, 'assets', 'logos');
